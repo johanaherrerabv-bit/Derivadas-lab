@@ -1,95 +1,134 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DerivaLab</title>
-
+<meta name="theme-color" content="#163548">
+<meta name="description" content="Laboratorio interactivo para aprender derivadas desde cero.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>DerivaLab | Laboratorio de derivadas</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #eef2f7;
-  margin: 0;
-  color: #17324d;
-}
-header {
-  background: #123456;
-  color: white;
-  text-align: center;
-  padding: 30px;
-}
-main {
-  max-width: 800px;
-  margin: auto;
-  padding: 20px;
-}
-section {
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-  margin-bottom: 20px;
-}
-button {
-  background: #2176ae;
-  color: white;
-  border: none;
-  padding: 15px 25px;
-  margin: 5px;
-  border-radius: 10px;
-  font-size: 18px;
-  cursor: pointer;
-}
-#resultado {
-  font-weight: bold;
-}
+:root{--ink:#163548;--muted:#5b6d75;--paper:#f4f6f4;--white:#fff;--line:#dce5e2;--green:#087b67;--soft:#e7f5ef;--blue:#205bb5;--orange:#c56824;--shadow:0 6px 26px #183b4d0b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e19e35;outline-offset:3px}button:disabled{cursor:default;opacity:.64}
+header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4vw;position:sticky;top:0;z-index:5;gap:20px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.7px;font-size:22px}.mark{background:#163548;border-radius:12px;width:38px;height:38px;display:grid;place-items:center;color:#b9f2d5;font-family:Georgia,serif;font-size:23px}.top-info{display:flex;align-items:center;gap:14px}.progress-mini{font-size:12px;font-weight:650;color:var(--muted);min-width:105px}.progress-track{height:6px;background:#e2eae6;border-radius:8px;overflow:hidden;margin-top:5px}.progress-fill{height:100%;background:var(--green);width:0;transition:width .3s}.install{background:white;border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:var(--ink);font-size:13px;font-weight:650}
+.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 68px)}aside{padding:26px 16px;position:sticky;top:68px;height:calc(100vh - 68px);overflow:auto;border-right:1px solid var(--line)}.side-title{font-size:11px;letter-spacing:1.1px;color:var(--muted);text-transform:uppercase;font-weight:750;margin:18px 10px 8px}.navbtn{width:100%;display:flex;gap:10px;align-items:center;text-align:left;color:var(--ink);padding:10px 11px;border:0;background:none;border-radius:9px;margin:3px 0;font-size:14px}.navbtn:hover{background:#eaf0ec}.navbtn.active{background:#dceee6;color:#08634f;font-weight:750}.navtag{font-size:12px;min-width:21px;text-align:center;color:var(--muted)}.navbtn .tick{margin-left:auto;color:var(--green)}.main{padding:30px 40px 64px;max-width:1120px;min-width:0;width:100%;margin:0 auto}.eyebrow{font-size:12px;font-weight:750;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}.hero{padding:36px 38px;background:#163548;color:#fff;border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:24px;align-items:center;overflow:hidden;margin-bottom:25px}.hero .eyebrow{color:#9adac9}.hero h1{font-size:clamp(29px,4vw,46px);letter-spacing:-1.5px;line-height:1.14;margin:0 0 14px;max-width:650px}.hero p{margin:0 0 20px;color:#d8e6e5;max-width:580px}.hero-glyph{height:172px;border-radius:16px;background:#234957;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#c3e9d4;font-family:Georgia,serif;font-size:50px;gap:8px}.hero-glyph span{font-family:system-ui;font-size:12px;letter-spacing:.15em;color:#d8e6e5}.primary,.secondary{border:0;border-radius:10px;padding:11px 18px;font-weight:700;line-height:1.4;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:var(--green);color:white}.primary:hover{background:#086553}.hero .primary{color:#163548;background:#b9efd1}.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.secondary:hover{background:#f0f5f1}h1,h2,h3{line-height:1.24;margin:0 0 12px;letter-spacing:-.035em}h1{font-size:clamp(27px,4vw,39px)}h2{font-size:23px}h3{font-size:17px}p{margin:0 0 13px}.desc{color:var(--muted);max-width:800px;font-size:16px}.sectionhead{margin:28px 0 14px;display:flex;align-items:end;justify-content:space-between;gap:10px}.sectionhead h2{margin:0}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:23px;box-shadow:var(--shadow);margin-bottom:17px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.grid .card{margin:0}.module{display:flex;align-items:flex-start;gap:15px;text-align:left;border:1px solid var(--line);background:white;width:100%;border-radius:14px;padding:19px;color:var(--ink);box-shadow:var(--shadow)}.module:hover{border-color:#86bca9}.symbol{border-radius:10px;background:var(--soft);color:var(--green);width:39px;height:39px;flex-shrink:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:22px}.module h3{margin:1px 0 4px}.module p{margin:0;font-size:13px;color:var(--muted)}.module .arrow{margin-left:auto;color:var(--green)}.lead{max-width:780px;margin-bottom:24px}.tag{font-weight:700;font-size:12px;color:var(--green);background:var(--soft);border-radius:20px;display:inline-block;padding:4px 10px;margin-bottom:12px}.formula{font-family:Georgia,"Times New Roman",serif;font-size:clamp(20px,3.8vw,30px);line-height:1.45;background:#eef5f4;border-radius:12px;border-left:4px solid var(--green);padding:17px 18px;margin:13px 0 16px;overflow-wrap:anywhere}.formula.small{font-size:21px}.math{font-family:Georgia,"Times New Roman",serif;font-size:1.14em}.muted{color:var(--muted)}.hint{padding:15px 16px;background:#fbf4e5;border:1px solid #ebdcb9;border-radius:10px;color:#60451e;margin:14px 0}.hint strong{color:#7d501a}.graph-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr);gap:20px}.graph-wrap{min-width:0}.graph{width:100%;height:300px;display:block;border:1px solid var(--line);border-radius:10px;background:#fcfdfc}.legend{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:10px 0 0}.legend b{display:inline-block;width:17px;height:3px;vertical-align:middle;margin-right:5px;border-radius:3px}.controls{display:flex;flex-direction:column;gap:13px}.control{padding:0 0 13px;border-bottom:1px solid var(--line)}.control label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}.control input[type=range]{width:100%;accent-color:var(--green)}.value{float:right;color:var(--green);font-weight:800;font-variant-numeric:tabular-nums}.checkline{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:650}.checkline input{accent-color:var(--green);width:18px;height:18px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:16px}.stat{padding:13px;background:#f3f7f5;border:1px solid var(--line);border-radius:10px}.stat label{font-size:12px;font-weight:650;color:var(--muted);display:block}.stat strong{font-size:clamp(21px,3vw,29px);font-variant-numeric:tabular-nums;display:block}.stat small{font-size:12px;color:var(--muted)}.steps{padding-left:0;list-style:none;counter-reset:steps;margin:16px 0}.steps li{position:relative;padding:0 0 15px 40px;counter-increment:steps;border-left:1px solid var(--line);margin-left:13px}.steps li::before{content:counter(steps);position:absolute;left:-13px;top:0;width:26px;height:26px;display:grid;place-items:center;font-size:13px;color:var(--green);background:var(--soft);border-radius:50%;font-weight:800}.steps li:last-child{border:0;padding-bottom:0}.steps li p{margin:4px 0}.q{padding:17px 0;border-top:1px solid var(--line)}.q:first-child{border-top:0;padding-top:0}.q-title{font-weight:750;margin-bottom:10px}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.answer{text-align:left;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink);min-height:48px;font-weight:550;line-height:1.35}.answer:hover:not(:disabled){border-color:var(--green);background:#f0f7f2}.answer.correct{background:#e4f4e9;border-color:#4caa72;color:#17653b}.answer.wrong{background:#fff0ec;border-color:#c46d58;color:#963d2b}.feedback{border-radius:9px;margin-top:10px;padding:10px 12px;font-size:14px;background:#f2f5f5;color:var(--ink)}.feedback.good{background:#e4f4e9;color:#17653b}.feedback.bad{background:#fff0ec;color:#963d2b}.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0;flex-wrap:wrap}.topic-select{width:100%;max-width:410px;padding:10px 12px;border:1px solid #b9cbc5;border-radius:9px;background:white;color:var(--ink)}.score{display:flex;align-items:center;gap:12px;margin:12px 0;color:var(--muted);font-size:14px}.score strong{color:var(--green);font-size:25px}.divider{height:1px;background:var(--line);margin:15px 0}.mobile-nav{display:none}.install-info{position:fixed;inset:0;z-index:20;background:#122c3b8c;padding:20px;display:grid;place-items:center}.install-info[hidden]{display:none}.dialog{max-width:520px;width:100%;background:white;padding:26px;border-radius:15px;box-shadow:0 10px 44px #0003}.dialog ul{padding-left:20px}.footer{font-size:12px;color:var(--muted);margin-top:32px}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:980px){.shell{grid-template-columns:200px minmax(0,1fr)}.main{padding:24px}.graph-layout{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr 125px;padding:27px}.hero-glyph{height:140px;font-size:39px}}
+@media(max-width:700px){header{height:60px;padding:0 14px}.brand{font-size:19px}.mark{width:32px;height:32px}.progress-mini{display:none}.shell{display:block}.main{padding:19px 15px 60px}aside{position:static;display:none}.mobile-nav{display:block;padding:10px 15px;border-bottom:1px solid var(--line);background:#fff}.mobile-nav select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}.hero{padding:24px;grid-template-columns:1fr;gap:12px}.hero-glyph{display:none}.grid,.answers{grid-template-columns:1fr}.card{padding:18px}.stats{grid-template-columns:1fr}.stat strong{display:inline;margin-right:5px}.graph{height:260px}.controls{grid-template-columns:1fr}.hero h1{font-size:34px}.sectionhead{align-items:start}.install{font-size:12px}.top-info{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <h1>DerivaLab</h1>
-  <p>Matemática Superior | Tercero de Bachillerato</p>
-  <p>Aprende, explora y practica</p>
+<a class="brand" href="#inicio" aria-label="DerivaLab, inicio"><div class="mark">Δ</div>DerivaLab</a>
+<div class="top-info"><div class="progress-mini"><span id="progressText">0 de 10 módulos</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div><button class="install" id="installBtn">Instalar app</button></div>
 </header>
-
-<main>
-
-<section>
-  <h2>¿Qué es una derivada?</h2>
-  <p>La derivada representa la razón de cambio instantánea de una función y la pendiente de su recta tangente.</p>
-  <h3>Regla de la potencia</h3>
-  <p>Si f(x) = xⁿ, entonces f′(x) = n·xⁿ⁻¹.</p>
-  <p>Ejemplo: si f(x) = x³, entonces f′(x) = 3x².</p>
-</section>
-
-<section>
-  <h2>Desafío matemático</h2>
-  <p>¿Cuál es la derivada de f(x) = x⁴?</p>
-
-  <button onclick="verificar(false)">x³</button>
-  <button onclick="verificar(true)">4x³</button>
-  <button onclick="verificar(false)">4x⁴</button>
-
-  <p id="resultado" aria-live="polite"></p>
-</section>
-
-</main>
-
+<div class="mobile-nav"><label class="visually-hidden" for="mobileSelect">Ir a módulo</label><select id="mobileSelect"></select></div>
+<div class="shell"><aside aria-label="Navegación" id="nav"></aside><main class="main" id="main" tabindex="-1"></main></div>
+<div class="install-info" id="installInfo" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle"><h2 id="installTitle">Instala DerivaLab</h2><p>Abre el enlace de la aplicación en tu navegador.</p><ul><li><strong>Android:</strong> en Chrome, abre el menú ⋮ y selecciona Instalar aplicación o Agregar a pantalla de inicio.</li><li><strong>iPhone/iPad:</strong> en Safari, pulsa Compartir → Añadir a pantalla de inicio.</li><li><strong>Computadora:</strong> en Chrome o Edge, busca el icono de instalación en la barra de direcciones o abre el menú de aplicaciones.</li></ul><p class="muted">Los pasos dependen de tu navegador. Una vez cargados los recursos, el contenido se puede utilizar sin conexión. No se instala desde una tienda.</p><button class="primary" id="closeInstall">Entendido</button></div></div>
 <script>
-function verificar(correcta) {
-  const resultado = document.getElementById("resultado");
-
-  if (correcta) {
-    resultado.textContent = "¡Excelente! Aplicaste correctamente la regla de la potencia.";
-    resultado.style.color = "green";
-  } else {
-    resultado.textContent = "Inténtalo nuevamente. Multiplica por el exponente y réstale uno.";
-    resultado.style.color = "red";
-  }
+const lessons=[
+{id:'constante',title:'Constante',symbol:'c',rule:'(c)′ = 0',intro:'Una cantidad que se mantiene fija no cambia. Su gráfica es una recta horizontal.',example:'f(x) = 7',steps:['Identifica que 7 es un número fijo, independiente de x.','La pendiente de una recta horizontal es 0.','Por tanto, f′(x) = 0.'],tip:'Aunque la constante sea negativa o una fracción, su derivada siempre es cero.',questions:[
+['Si f(x)=−12, ¿cuál es f′(x)?',['−12','0','1'],1,'Una constante no depende de x. Su derivada es 0.'],
+['Si la posición de un objeto es s(t)=8 m en todo instante, ¿cuál es su velocidad?',['8 m/s','1 m/s','0 m/s'],2,'El objeto permanece en la misma posición: la tasa de cambio es cero.'],
+['Deriva f(x)=3/5.',['0','3/5','5/3'],0,'Una fracción numérica también es una constante.']]},
+{id:'variable',title:'Variable',symbol:'x',rule:'(x)′ = 1',intro:'La función identidad f(x)=x aumenta una unidad por cada unidad de x. Por eso su pendiente es 1.',example:'f(x) = x',steps:['Observa que al aumentar x en 1, f(x) también aumenta en 1.','La razón de cambio es 1/1.','Así, f′(x) = 1.'],tip:'Si multiplicamos la variable por una constante, (kx)′=k. Por ejemplo, (5x)′=5.',questions:[
+['Deriva f(x)=x.',['x','1','0'],1,'La derivada de la variable x respecto de x es 1.'],
+['Deriva f(x)=−6x.',['6','−6x','−6'],2,'El factor constante −6 multiplica la derivada de x, que vale 1.'],
+['Si f(x)=4x, ¿cuánto aumenta f cuando x aumenta una unidad?',['4','1','0'],0,'La pendiente de la recta es 4; es su tasa de cambio constante.']]},
+{id:'suma',title:'Suma',symbol:'+',rule:'(u + v)′ = u′ + v′',intro:'La derivada de una suma es la suma de las derivadas. Podemos trabajar término por término.',example:'f(x) = 3x + 5',steps:['Separa los términos: u=3x y v=5.','Deriva cada término: u′=3; v′=0.','Suma: f′(x)=3+0=3.'],tip:'La constante desaparece al derivar; no debe copiarse al resultado.',questions:[
+['Deriva f(x)=8x+2.',['8','10','8x'],0,'Derivamos 8x y 2: 8+0=8.'],
+['Deriva f(x)=2x+6x.',['12','8','8x'],1,'2+6=8. También puedes sumar primero y derivar 8x.'],
+['Deriva f(x)=x+3+4x.',['8','5x','5'],2,'Deriva los tres términos: 1+0+4=5.']]},
+{id:'resta',title:'Resta',symbol:'−',rule:'(u − v)′ = u′ − v′',intro:'La derivada de una diferencia se obtiene derivando cada término y conservando el signo de resta.',example:'f(x) = 7x − 4x − 2',steps:['Identifica cada término y su signo.','Deriva: (7x)′=7, (4x)′=4 y (2)′=0.','Resta: f′(x)=7−4−0=3.'],tip:'Un signo negativo no desaparece: afecta a la derivada del término que acompaña.',questions:[
+['Deriva f(x)=9x−4x.',['13','5','5x'],1,'9−4=5.'],
+['Deriva f(x)=2−5x.',['−5','−3','5'],0,'La derivada de 2 es cero y la de −5x es −5.'],
+['Deriva f(x)=x−8x+1.',['7','−7x','−7'],2,'1−8+0=−7.']]},
+{id:'producto',title:'Producto',symbol:'×',rule:'(uv)′ = u′v + uv′',intro:'Cuando multiplicamos dos funciones, ambas pueden cambiar. Debemos considerar por separado el cambio de cada factor.',example:'f(x) = (x+2)(3x−1)',steps:['Elige u=x+2 y v=3x−1.','Calcula u′=1 y v′=3.','Sustituye: f′(x)=1(3x−1)+(x+2)3.','Simplifica: f′(x)=6x+5.'],tip:'No multipliques solo las derivadas: (uv)′ no es u′v′.',questions:[
+['Deriva f(x)=(x+1)(x+4).',['1','2x+5','x²+5'],1,'u′v+uv′=(x+4)+(x+1)=2x+5.'],
+['Si u′=2, v′=3, u=5 y v=4 en x=a, ¿cuál es (uv)′(a)?',['23','6','20'],0,'2·4+5·3=8+15=23.'],
+['Deriva f(x)=(2x+1)(x−3).',['4x−5','4x+5','2'],0,'2(x−3)+(2x+1)=4x−5.']]},
+{id:'cociente',title:'Cociente',symbol:'÷',rule:'(u/v)′ = (u′v − uv′)/v²',intro:'Una razón entre dos funciones puede cambiar tanto por su numerador como por su denominador.',example:'f(x) = (x+1)/(x+2)',steps:['Identifica u=x+1 y v=x+2. Su dominio excluye x=−2.','Deriva: u′=1 y v′=1.','Sustituye: [(x+2)−(x+1)]/(x+2)².','Simplifica: f′(x)=1/(x+2)², para x≠−2.'],tip:'Recuerda elevar el denominador al cuadrado y respetar el orden de la resta.',questions:[
+['Deriva f(x)=(x+3)/(x+1).',['2/(x+1)²','−2/(x+1)²','1'],1,'[(x+1)−(x+3)]/(x+1)²=−2/(x+1)²; x≠−1.'],
+['Deriva f(x)=2/x (x≠0).',['2/x²','0','−2/x²'],2,'(0·x−2·1)/x²=−2/x².'],
+['¿Qué restricción tiene f(x)=(x−1)/(x−4)?',['x≠4','x≠1','Ninguna'],0,'El denominador no puede ser cero; se excluye x=4.']]},
+{id:'potencia',title:'Potencia',symbol:'xⁿ',rule:'(xⁿ)′ = n·xⁿ⁻¹',intro:'Para una potencia positiva entera, multiplica por el exponente y disminuye ese exponente en una unidad. Si hay un coeficiente fijo, se conserva como factor.',example:'f(x) = 4x³ − 2x² + 7',steps:['Aplica potencia: (4x³)′=4·3x²=12x².','Deriva el segundo término: (−2x²)′=−4x.','Deriva la constante: (7)′=0.','Combina: f′(x)=12x²−4x.'],tip:'No olvides los coeficientes ni los signos. Para exponentes negativos o fraccionarios, también debes cuidar el dominio.',questions:[
+['Deriva f(x)=x⁴.',['x³','4x⁴','4x³'],2,'El exponente 4 baja y disminuye a 3.'],
+['Deriva f(x)=−3x⁵+6x².',['−15x⁴+12x','−15x⁵+12x²','15x⁴+12x'],0,'(−3x⁵)′=−15x⁴ y (6x²)′=12x.'],
+['Deriva f(x)=1/x² para x≠0.',['2/x³','−2/x³','−1/x'],1,'Escribe x⁻²: su derivada es −2x⁻³=−2/x³.']]},
+{id:'cadena',title:'Regla de la cadena',symbol:'∘',rule:'[g(h(x))]′ = g′(h(x))·h′(x)',intro:'Una función compuesta tiene una función interior y otra exterior. La derivada combina los cambios de ambas.',example:'f(x) = (3x+2)⁴',steps:['Identifica la función interior u=3x+2 y la exterior g(u)=u⁴.','Deriva la exterior respecto de u: g′(u)=4u³.','Deriva la interior: u′=3.','Multiplica y sustituye: f′(x)=4(3x+2)³·3=12(3x+2)³.'],tip:'No olvides multiplicar por la derivada de lo que está dentro del paréntesis.',questions:[
+['Deriva f(x)=(2x+1)⁵.',['5(2x+1)⁴','10(2x+1)⁴','10(2x+1)⁵'],1,'La exterior aporta 5(2x+1)⁴ y la interior aporta 2.'],
+['Deriva f(x)=(x²+1)³.',['6x(x²+1)²','3(x²+1)²','6(x²+1)³'],0,'3(x²+1)²·2x=6x(x²+1)².'],
+['Deriva f(x)=√(5x+1), con x>−1/5.',['1/(2√(5x+1))','5√(5x+1)','5/(2√(5x+1))'],2,'La derivada de la raíz exterior se multiplica por la derivada interior, 5.']]}
+];
+const explorationQuestions=[
+['Con t=2 y Δt=1, ¿qué representa la pendiente de la recta secante?',['La velocidad media entre 2 s y 3 s','La distancia total recorrida en 3 segundos','La posición instantánea en 2 segundos'],0,'Una secante une dos puntos. Su pendiente es el cambio de posición dividido por el cambio de tiempo.'],
+['¿Qué ocurre con la pendiente secante al acercar Δt a cero?',['Se acerca a 4 m/s','Se vuelve necesariamente cero','Se hace siempre infinita'],0,'Para s(t)=t², la pendiente media es 2t+Δt. Con t=2, se aproxima a 4 m/s.'],
+['Si la pendiente tangente a s(t) es positiva, ¿qué podemos afirmar?',['La posición disminuye localmente','La posición aumenta localmente a una tasa positiva','El objeto está necesariamente detenido'],1,'Una velocidad instantánea positiva indica incremento local de posición.'],
+['¿Para qué sirve conocer una tasa de cambio instantánea?',['Solo para dibujar una curva','Para conocer cómo se comporta una magnitud en un instante','Para conocer necesariamente el valor máximo'],1,'Una derivada informa cómo cambia una magnitud; tiene aplicaciones en velocidad, costos, crecimiento y optimización.']
+];
+const mixedExtra=[
+['¿Qué regla principal conviene usar en f(x)=(2x−1)(x+3)?',['Producto','Cociente','Cadena'],0,'Son dos factores que dependen de x.'],
+['¿Qué regla principal conviene usar en f(x)=(x²+4)⁶?',['Resta','Cadena','Constante'],1,'Hay una potencia aplicada a otra función.'],
+['Si s(t)=5t²+2t, ¿cuál es la velocidad a los 3 segundos?',['47 m/s','30 m/s','32 m/s'],2,'v(t)=10t+2. En t=3, v(3)=32 m/s.'],
+['Deriva f(x)=(x²+1)/x, para x≠0.',['1−1/x²','2x','1+1/x²'],0,'(2x·x−(x²+1))/x²=(x²−1)/x².'],
+['Una planta tiene altura H(t)=3t+10 cm. ¿Cuál es su tasa de crecimiento?',['10 cm/día','3 cm/día','13 cm/día'],1,'Deriva respecto al tiempo: H′(t)=3, suponiendo t expresado en días.'],
+['Si A(r)=πr², ¿cuál es la tasa de variación del área respecto al radio?',['πr','2πr','πr²'],1,'A′(r)=2πr, para radios positivos.']
+];
+const navItems=[{id:'inicio',title:'Inicio',symbol:'⌂'},{id:'explora',title:'Comprende la derivada',symbol:'↗'},...lessons,{id:'practica',title:'Práctica mixta',symbol:'✓'}];
+const main=document.getElementById('main'),nav=document.getElementById('nav'),mobile=document.getElementById('mobileSelect');
+let stored={};try{stored=JSON.parse(localStorage.getItem('derivalab-progress-v1')||'{}')||{}}catch(e){}
+const progress=typeof stored==='object' ? stored : {};
+const total=10;
+function save(){try{localStorage.setItem('derivalab-progress-v1',JSON.stringify(progress))}catch(e){}updateProgress()}
+function isDone(id){return Boolean(progress['done-'+id])}
+function updateProgress(){let n=navItems.filter(i=>i.id!=='inicio'&&isDone(i.id)).length;document.getElementById('progressText').textContent=n+' de '+total+' módulos';document.getElementById('progressFill').style.width=(n/total*100)+'%';renderNav(current)}
+let current='inicio',resizeHandler=null,quizSet=[],quizState={};
+function renderNav(id){nav.innerHTML='<div class="side-title">Introducción</div>'+navItems.slice(0,2).map(navButton).join('')+'<div class="side-title">Reglas de derivación</div>'+lessons.map(navButton).join('')+'<div class="side-title">Demuestra lo aprendido</div>'+navButton(navItems[navItems.length-1]);mobile.innerHTML=navItems.map(i=>'<option value="'+i.id+'">'+i.title+(isDone(i.id)?' ✓':'')+'</option>').join('');mobile.value=id;function navButton(i){return '<button class="navbtn '+(i.id===id?'active':'')+'" data-go="'+i.id+'" '+(i.id===id?'aria-current="page"':'')+'><span class="navtag">'+i.symbol+'</span>'+i.title+(isDone(i.id)?'<span class="tick">✓</span>':'')+'</button>'}}
+function go(id){if(!navItems.some(i=>i.id===id))id='inicio';if(location.hash!=='#'+id)location.hash=id;else render(id)}
+function render(id){current=id;if(resizeHandler){window.removeEventListener('resize',resizeHandler);resizeHandler=null}renderNav(id);if(id==='inicio')home();else if(id==='explora')explore();else if(id==='practica')practice();else lesson(lessons.find(i=>i.id===id));window.scrollTo(0,0);main.focus({preventScroll:true})}
+function heading(k,t,d){return '<div class="lead"><div class="eyebrow">'+k+'</div><h1>'+t+'</h1><p class="desc">'+d+'</p></div>'}
+function module(i,d){return '<button class="module" data-go="'+i.id+'"><span class="symbol">'+i.symbol+'</span><div><h3>'+i.title+'</h3><p>'+d+'</p></div><span class="arrow">›</span></button>'}
+function home(){main.innerHTML='<div class="hero"><div><p class="eyebrow">Matemática superior · 3.º BGU</p><h1>Entiende cómo cambian las cosas.</h1><p>Descubre el significado de la derivada con un simulador. Después aprende las reglas y aplica tus conocimientos en situaciones reales.</p><button class="primary" data-go="explora">Comenzar desde cero →</button></div><div class="hero-glyph">dy/dx<span>RAZÓN DE CAMBIO</span></div></div><div class="sectionhead"><h2>Tu ruta de aprendizaje</h2></div><div class="grid">'+module(navItems[1],'Experimenta con secantes, tangentes y velocidad.')+module(navItems[navItems.length-1],'Combina las reglas y resuelve desafíos.')+'</div><div class="sectionhead"><h2>Reglas de derivación</h2></div><div class="grid">'+lessons.map(l=>module(l,l.rule)).join('')+'</div><p class="footer">DerivaLab · Aprendizaje autónomo de Matemática. El avance se guarda en este dispositivo.</p>'}
+function questionHTML(q,id,idx){return '<div class="q" data-q="'+idx+'"><p class="q-title">'+(idx+1)+'. '+q[0]+'</p><div class="answers">'+q[1].map((a,j)=>'<button class="answer" data-answer="'+j+'" data-idx="'+idx+'" aria-pressed="false">'+a+'</button>').join('')+'</div><div class="feedback" aria-live="polite" hidden></div></div>'}
+function setupQuestions(qs,id){quizSet=qs;quizState={};document.querySelectorAll('[data-q]').forEach(el=>{const idx=Number(el.dataset.q),key=id+'-'+idx;if(progress[key]===true){quizState[idx]=true;showAnswer(el,qs[idx][2],true,qs[idx],true)}});updateQuizCount(id)}
+function showAnswer(el,j,correct,q,restored=false){el.querySelectorAll('button').forEach(b=>{b.classList.remove('wrong','correct');b.setAttribute('aria-pressed',String(Number(b.dataset.answer)===j));if(Number(b.dataset.answer)===j)b.classList.add(correct?'correct':'wrong');b.disabled=correct});const f=el.querySelector('.feedback');f.hidden=false;f.className='feedback '+(correct?'good':'bad');f.textContent=correct?('¡Correcto! '+q[3]):('Aún no. '+q[3]+' Vuelve a intentarlo.')}
+function updateQuizCount(id){const n=Object.values(quizState).filter(Boolean).length;const counter=document.getElementById('quizCount');if(counter)counter.textContent=n+' / '+quizSet.length;const end=document.getElementById('completeMessage');if(n===quizSet.length&&quizSet.length){if(id==='practica-mixta')progress['done-practica']=true;else if(!id.startsWith('practica-'))progress['done-'+id]=true;save();if(end)end.textContent='¡Módulo completado! Puedes seguir con el siguiente.'}else if(end)end.textContent='Responde correctamente todas las preguntas para completar este módulo.'}
+let quizId='';
+function startQuiz(qs,id){quizId=id;setupQuestions(qs,id)}
+function lesson(l){const idx=lessons.indexOf(l);main.innerHTML=heading('Regla '+(idx+1)+' de '+lessons.length,l.title,l.intro)+'<section class="card"><span class="tag">Regla general</span><div class="formula">'+l.rule+'</div><h3>Ejemplo resuelto</h3><div class="formula small">'+l.example+'</div><ol class="steps">'+l.steps.map(s=>'<li><span class="math">'+s+'</span></li>').join('')+'</ol><div class="hint"><strong>Recuerda:</strong> '+l.tip+'</div></section><section class="card"><h2>Comprueba lo aprendido</h2><div class="score"><strong id="quizCount">0 / '+l.questions.length+'</strong> respuestas correctas</div>'+l.questions.map((q,i)=>questionHTML(q,l.id,i)).join('')+'<p class="muted" id="completeMessage" aria-live="polite"></p></section><div class="actions"><button class="secondary" data-go="'+(idx?lessons[idx-1].id:'explora')+'">← Anterior</button><button class="primary" data-go="'+(idx<lessons.length-1?lessons[idx+1].id:'practica')+'">Siguiente →</button></div>';startQuiz(l.questions,l.id)}
+function explore(){main.innerHTML=heading('Explora antes de calcular','¿Qué significa derivar?','Observa, mueve los puntos de la curva y descubre qué relación existe entre el cambio medio y el cambio instantáneo.')+'<section class="card"><h2>Un objeto en movimiento</h2><p>Supón que su posición es <span class="math">s(t)=t²</span> metros, con t en segundos. La curva representa su posición, no el camino físico que recorre.</p><div class="graph-layout"><div class="graph-wrap"><canvas id="graph" class="graph" aria-label="Gráfica de posición frente a tiempo con secante y tangente"></canvas><div class="legend"><span><b style="background:#205bb5"></b>Posición s(t)</span><span><b style="background:#c56824"></b>Secante AB</span><span><b style="background:#087b67"></b>Tangente en A (opcional)</span></div></div><div class="controls"><div class="control"><label for="time">Instante t <span class="value" id="timeValue"></span></label><input id="time" type="range" min="0.5" max="3" step="0.1" value="2"></div><div class="control"><label for="delta">Intervalo Δt <span class="value" id="deltaValue"></span></label><input id="delta" type="range" min="0.05" max="1.5" step="0.05" value="1"></div><label class="checkline"><input id="tangent" type="checkbox"> Mostrar recta tangente</label><button class="secondary" id="resetSim">Restablecer simulador</button></div></div><div class="stats"><div class="stat"><label>Δs: cambio de posición</label><strong id="ds"></strong><small>m</small></div><div class="stat"><label>Δs / Δt: velocidad media</label><strong id="sec"></strong><small>m/s</small></div><div class="stat"><label>s′(t): velocidad instantánea</label><strong id="tan">?</strong><small>m/s · activa tangente</small></div></div><div class="hint"><strong>Investiga:</strong> fija t=2 s. Reduce Δt de 1 s a 0,5 s y luego a 0,05 s. ¿A qué número se aproxima la velocidad media? Activa la tangente para comparar.</div></section><section class="card"><h2>De una secante a una tangente</h2><p>La pendiente de la recta secante mide el cambio promedio entre dos puntos:</p><div class="formula">m<sub>secante</sub> = [f(x+h) − f(x)]/h</div><p>Al acercar el segundo punto al primero, si ese cociente tiene límite, encontramos la pendiente de la recta tangente, es decir, la derivada:</p><div class="formula">f′(x) = lim<sub>h→0</sub> [f(x+h) − f(x)]/h</div><p>En el ejemplo, <span class="math">[(t+h)²−t²]/h = 2t+h</span>. Cuando h se acerca a cero, la velocidad instantánea es <span class="math">2t</span> m/s.</p></section><div class="sectionhead"><h2>¿Por qué es importante?</h2></div><div class="grid"><div class="card"><h3>Movimiento y velocidad</h3><p>La derivada de la posición nos dice qué tan rápido cambia la posición en un instante.</p><div class="formula small">v(t)=s′(t)</div></div><div class="card"><h3>Costos y crecimiento</h3><p>La derivada permite estimar cómo cambia un costo al producir un poco más, o cómo crece una población.</p><div class="formula small">C′(q) · cambio marginal</div></div><div class="card"><h3>Optimización</h3><p>Las derivadas ayudan a buscar máximos y mínimos, por ejemplo para aprovechar material o minimizar costos.</p><div class="formula small">f′(x)=0 · posible extremo</div><p class="muted">Hay que verificar el comportamiento y los extremos del dominio.</p></div><div class="card"><h3>Interpretación gráfica</h3><p>Una derivada positiva indica cambio local positivo; una negativa, cambio local negativo; una nula, tangente horizontal.</p><div class="formula small">f′(x) &gt; 0, &lt; 0 o = 0</div></div></div><section class="card" style="margin-top:17px"><h2>Reflexiona y responde</h2><p class="muted">Utiliza el simulador antes de responder.</p><div class="score"><strong id="quizCount"></strong> respuestas correctas</div>'+explorationQuestions.map((q,i)=>questionHTML(q,'explora',i)).join('')+'<p id="completeMessage" class="muted" aria-live="polite"></p></section><div class="actions"><button class="secondary" data-go="inicio">← Inicio</button><button class="primary" data-go="constante">Aprender reglas →</button></div>';initGraph();startQuiz(explorationQuestions,'explora')}
+function initGraph(){
+ const canvas=document.getElementById('graph'),t=document.getElementById('time'),h=document.getElementById('delta'),show=document.getElementById('tangent');
+ const fmt=n=>n.toLocaleString('es-EC',{maximumFractionDigits:2,minimumFractionDigits:0});
+ function draw(){
+  const a=Number(t.value),d=Number(h.value),b=a+d,fa=a*a,fb=b*b,slope=(fb-fa)/d,tan=2*a;
+  document.getElementById('timeValue').textContent=fmt(a)+' s';document.getElementById('deltaValue').textContent=fmt(d)+' s';document.getElementById('ds').textContent=fmt(fb-fa);document.getElementById('sec').textContent=fmt(slope);document.getElementById('tan').textContent=show.checked?fmt(tan):'?';
+  canvas.setAttribute('aria-label','Posición s(t)=t². A=(' +fmt(a)+', '+fmt(fa)+'), B=(' +fmt(b)+', '+fmt(fb)+'), pendiente media '+fmt(slope)+' metros por segundo.'+(show.checked?' Pendiente instantánea '+fmt(tan)+'.':''));
+  const W=canvas.clientWidth,H=canvas.clientHeight,ratio=Math.min(window.devicePixelRatio||1,3);canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);const c=canvas.getContext('2d');c.scale(ratio,ratio);
+  const left=43,right=W-19,top=20,bottom=H-40,maxX=4.8,maxY=24,X=x=>left+x/maxX*(right-left),Y=y=>bottom-y/maxY*(bottom-top);
+  c.clearRect(0,0,W,H);c.font='11px system-ui';c.strokeStyle='#dce5e2';c.fillStyle='#5b6d75';c.lineWidth=1;
+  for(let i=0;i<=4;i++){c.beginPath();c.moveTo(X(i),top);c.lineTo(X(i),bottom);c.stroke();c.textAlign='center';c.fillText(i,X(i),bottom+16)}
+  for(let j=0;j<=24;j+=4){c.beginPath();c.moveTo(left,Y(j));c.lineTo(right,Y(j));c.stroke();c.textAlign='right';c.fillText(j,left-7,Y(j)+4)}
+  c.strokeStyle='#6e8182';c.lineWidth=1.5;c.beginPath();c.moveTo(left,top);c.lineTo(left,bottom);c.lineTo(right,bottom);c.stroke();c.fillStyle='#163548';c.textAlign='left';c.font='12px system-ui';c.fillText('s (m)',left,13);c.textAlign='right';c.fillText('t (s)',right,bottom+30);
+  c.save();c.beginPath();c.rect(left,top,right-left,bottom-top);c.clip();
+  function plot(fn,color,width,dashed=false){c.beginPath();for(let i=0;i<=200;i++){let x=maxX*i/200,y=fn(x);if(i===0)c.moveTo(X(x),Y(y));else c.lineTo(X(x),Y(y))}c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dashed?[7,5]:[]);c.stroke();c.setLineDash([])}
+  plot(x=>x*x,'#205bb5',3);plot(x=>fa+slope*(x-a),'#c56824',2.2,true);if(show.checked)plot(x=>fa+tan*(x-a),'#087b67',2.6);
+  c.strokeStyle='#c56824';c.lineWidth=1.4;c.setLineDash([4,4]);c.beginPath();c.moveTo(X(a),Y(fa));c.lineTo(X(b),Y(fa));c.lineTo(X(b),Y(fb));c.stroke();c.setLineDash([]);
+  function point(x,y,label,color,offset){c.beginPath();c.arc(X(x),Y(y),5.5,0,Math.PI*2);c.fillStyle=color;c.fill();c.strokeStyle='white';c.lineWidth=2;c.stroke();c.fillStyle='#163548';c.font='bold 12px system-ui';c.textAlign=offset<0?'right':'left';c.fillText(label,X(x)+offset,Y(y)-9)}
+  point(a,fa,'A','#205bb5',-8);point(b,fb,'B','#c56824',8);c.restore();
+ }
+ [t,h,show].forEach(el=>el.addEventListener('input',draw));document.getElementById('resetSim').onclick=()=>{t.value=2;h.value=1;show.checked=false;draw()};resizeHandler=draw;window.addEventListener('resize',draw);draw();
 }
+function practice(){main.innerHTML=heading('Aplica lo aprendido','Práctica mixta','Reconoce las reglas, resuelve ejercicios y utiliza la derivada en problemas de la vida cotidiana.')+'<section class="card"><label for="topic"><strong>Elige el contenido de práctica</strong></label><p class="muted">Puedes repasar por regla o resolver el reto mixto de 14 preguntas.</p><select class="topic-select" id="topic"><option value="mixta">Reto mixto (14 preguntas)</option>'+lessons.map(l=>'<option value="'+l.id+'">'+l.title+' (3 preguntas)</option>').join('')+'</select><div class="score"><strong id="quizCount"></strong> respuestas correctas</div><div id="practiceQuestions"></div><p id="completeMessage" class="muted" aria-live="polite"></p><div class="actions"><button class="secondary" id="restart">Reiniciar esta práctica</button><button class="primary" data-go="inicio">Volver al inicio</button></div></section>';const select=document.getElementById('topic');function populate(){let id=select.value==='mixta'?'practica-mixta':'practica-'+select.value;let qs=select.value==='mixta'?[...lessons.map((l,i)=>l.questions[(i+1)%3]),...mixedExtra]:lessons.find(l=>l.id===select.value).questions;document.getElementById('practiceQuestions').innerHTML=qs.map((q,i)=>questionHTML(q,id,i)).join('');startQuiz(qs,id)}select.onchange=populate;document.getElementById('restart').onclick=()=>{if(!confirm('¿Reiniciar las respuestas de esta práctica?'))return;quizSet.forEach((_,i)=>delete progress[quizId+'-'+i]);if(quizId==='practica-mixta')delete progress['done-practica'];save();populate()};populate()}
+document.addEventListener('click',e=>{const goBtn=e.target.closest('[data-go]');if(goBtn){go(goBtn.dataset.go);return}const b=e.target.closest('[data-answer]');if(!b||b.disabled)return;const idx=Number(b.dataset.idx),j=Number(b.dataset.answer),q=quizSet[idx];if(!q)return;const correct=j===q[2];showAnswer(b.closest('.q'),j,correct,q);if(correct){quizState[idx]=true;progress[quizId+'-'+idx]=true;save()}updateQuizCount(quizId)});
+mobile.addEventListener('change',()=>go(mobile.value));window.addEventListener('hashchange',()=>render(navItems.some(i=>i.id===location.hash.slice(1))?location.hash.slice(1):'inicio'));
+let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});const installInfo=document.getElementById('installInfo'),installBtn=document.getElementById('installBtn');
+installBtn.onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null}else{installInfo.hidden=false;document.getElementById('closeInstall').focus()}};
+document.getElementById('closeInstall').onclick=()=>{installInfo.hidden=true;installBtn.focus()};installInfo.addEventListener('click',e=>{if(e.target===installInfo){installInfo.hidden=true;installBtn.focus()}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!installInfo.hidden){installInfo.hidden=true;installBtn.focus()}});window.addEventListener('appinstalled',()=>{installBtn.textContent='Aplicación instalada';installBtn.disabled=true});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)installBtn.hidden=true;
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render(navItems.some(i=>i.id===location.hash.slice(1))?location.hash.slice(1):'inicio');updateProgress();
 </script>
-
 </body>
 </html>

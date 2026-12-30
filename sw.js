@@ -1,4 +1,4 @@
-const CACHE='derivalab-v2-20261230';
+const CACHE='derivalab-v3-avatar-20261230';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
